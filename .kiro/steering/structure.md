@@ -3,10 +3,13 @@
 ```
 kiroween-2026/                 # repo root (this is the Devpost repo)
 ├── .kiro/                     # Kiro specs, steering, hooks, agents — NEVER gitignored
-│   ├── specs/ghosthost/       # requirements.md · design.md · tasks.md
-│   ├── steering/              # product.md · tech.md · structure.md
-│   ├── hooks/                 # agent hooks (JSON)
+│   ├── specs/ghosthost/       # master spec: requirements.md · design.md · tasks.md
+│   ├── specs/{guests,budget,menu,costumes,decor,playlist,night-plan,haunt-score}/
+│   │                          # per-feature spec (requirements · design · tasks each)
+│   ├── steering/              # product.md · tech.md · structure.md · ghost-persona.md · code-conventions.md
+│   ├── hooks/                 # verify-and-guard.json (4 hooks) · README.md
 │   └── agents/                # custom agents
+├── scripts/                   # smoke-test.mjs · generate-engine-tests.mjs · secret-scan.sh
 ├── src/
 │   ├── App.jsx                # all UI (8 tabs)
 │   ├── index.css              # Tailwind v4 theme + haunted animations

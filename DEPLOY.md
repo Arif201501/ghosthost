@@ -3,6 +3,18 @@
 The app is a static Vite build (`dist/`). Any static host works.
 Pick one — all free, no backend needed.
 
+## Before you deploy — check it is green
+
+```bash
+npm run test:generate && npm test   # smoke test: budget, score, playlist, Scare-Meter
+npm run build                       # must pass with zero errors
+npm run scan-secrets                # must report clean
+```
+
+`dist/` is gitignored, so a fresh `npm run build` is required before any
+drag-and-drop deploy (Option B). The deployed app needs no environment
+variables and no API keys.
+
 ## Option A — Vercel (recommended, fastest)
 
 ```bash

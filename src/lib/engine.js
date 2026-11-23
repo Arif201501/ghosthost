@@ -1,6 +1,7 @@
 // ── GhostHost recommendation engine ─────────────────────────────────────────
-// Rule-based "AI": every suggestion is computed from the party inputs and the
-// local catalog. Deterministic, explainable, zero network calls.
+// Smart rule engine: every suggestion is computed from the party inputs and
+// the local catalog. Deterministic, explainable, zero network calls.
+// (No LLM, no model, no API key — the "intelligence" is weighted scoring.)
 
 import { COSTUMES, MENU, DECOR, PLAYLIST, ACTIVITIES } from '../data/catalog.js'
 
@@ -160,6 +161,36 @@ export function hauntScore(party, guests, menuIds, decorIds, playlistCount) {
   add(playlistCount >= 8, `${playlistCount} tracks in the playlist (8+ needed)`, 10)
   add((Number(party.budget) || 0) > 0, 'Budget is set', 15)
   return { score: Math.min(100, score), checks, rank: score >= 90 ? 'Legendary Haunt 👑' : score >= 70 ? 'Properly Haunted 🏚️' : score >= 45 ? 'Spooky-in-Progress 🎃' : 'Just Waking Up 👻' }
+}
+
+export function scareMeter(party, decorIds, playlistIds) {
+  // Dynamic Scare-Meter: how scary will the night feel? Pure derived value.
+  // spook level (intent) 40% + average scare of checked decor (what guests
+  // see) 35% + dark/spooky share of the playlist (what guests hear) 25%.
+  // A level-4 party with no decor and a fun playlist scores only 40 — the
+  // meter calls the bluff. Spec: .kiro/specs/haunt-score/ (Req H-6…H-8).
+  const spook = party.spookLevel || 2
+  const spookPart = ((spook - 1) / 3) * 40
+  const picked = (decorIds || [])
+    .map((id) => DECOR.find((d) => d.id === id))
+    .filter(Boolean)
+  const avgScare = picked.length ? picked.reduce((s, d) => s + d.scare, 0) / picked.length : 0
+  const decorPart = (avgScare / 4) * 35
+  const tracks = (playlistIds || [])
+    .map((id) => PLAYLIST.find((t) => t.id === id))
+    .filter(Boolean)
+  const darkShare = tracks.length
+    ? tracks.filter((t) => t.mood === 'dark' || t.mood === 'spooky').length / tracks.length
+    : 0
+  const musicPart = darkShare * 25
+  const value = Math.round(spookPart + decorPart + musicPart)
+  const label =
+    value >= 75 ? 'Terrifying 😱' : value >= 55 ? 'Properly Haunted 🧟' : value >= 30 ? 'Spooky Fun 👻' : 'Cute & Cozy 🎃'
+  return {
+    value,
+    label,
+    breakdown: `Spook ${spook} · decor avg ${avgScare.toFixed(1)} · ${Math.round(darkShare * 100)}% dark tracks`,
+  }
 }
 
 export function advisorTips(party, guests, budget) {

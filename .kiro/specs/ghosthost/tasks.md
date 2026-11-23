@@ -33,7 +33,7 @@
   - 8 tabs: Dashboard, Guests, Budget, Menu, Costumes, Decor, Playlist,
     Night Plan. Export JSON, restore demo, start empty.
   - _Verify: `npm run build` ✓; `vite preview` serves index (200),
-    JS bundle (200), CSS (200), title "GhostHost — AI Halloween Party Planner"._
+    JS bundle (200), CSS (200), title "GhostHost — Smart Rule-Engine Halloween Party Planner"._
 
 - [x] 7. Persistence + export (Req 10)
   - `localStorage` key `ghosthost-party-v1`, JSON export download.
@@ -58,3 +58,31 @@
 
 - [ ] 11. Demo video (< 3 min, YouTube) — SEPARATE STEP, not attempted here.
 - [ ] 12. Devpost submission form — NEEDS BROWSER (account + form).
+
+- [x] 13. Reviewer round 2 — deepen `.kiro`, honest framing, Scare-Meter
+  (done 2026-11-24, after 3-reviewer feedback: the biggest scoring risk
+  was a thin `.kiro` and "AI" claims without a model)
+  - Per-feature specs: `.kiro/specs/{guests,budget,menu,costumes,decor,
+    playlist,night-plan,haunt-score}/` — requirements/design/tasks each.
+  - Steering: `ghost-persona.md` (house spirits' voice) +
+    `code-conventions.md` (layers, style, test discipline).
+  - Hooks: `verify-and-guard.json` rewritten — 4 hooks, all running real
+    commands (`npm run build` on save; regenerate catalog-count tests +
+    `npm test` on engine/catalog save; `npm run scan-secrets`
+    pre-commit; spec-first reminder). Scripts added:
+    `scripts/smoke-test.mjs`, `scripts/generate-engine-tests.mjs`,
+    `scripts/secret-scan.sh` (+ `generated-catalog-checks.mjs`).
+    npm scripts: `test`, `test:generate`, `scan-secrets`.
+  - Scare-Meter: `scareMeter()` in `engine.js` (spook 40% + decor avg
+    scare 35% + dark/spooky playlist share 25%) + Dashboard card.
+    Pure derived value, no new stored state.
+  - Honest framing: "AI Halloween Party Planner" → "Smart Rule-Engine
+    Halloween Party Planner" in README, `index.html`, `App.jsx`,
+    `package.json`, `engine.js` header, master design.md, steering
+    tech.md. Copy now says what the engine is: weighted deterministic
+    scoring, no model, no API key.
+  - "Séance Mode" idea: SKIPPED — a full interactive séance flow is a
+    new multi-screen feature; the small, safe Scare-Meter covers the
+    "dynamic" ask instead without risking the 4 Dec deadline.
+  - _Verify: `npm run test:generate && npm test` green; `npm run build`
+    0 errors; `npm run scan-secrets` clean; `vite preview` + curl 200s._

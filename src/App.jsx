@@ -4,7 +4,7 @@ import {
 } from './data/catalog.js'
 import {
   fmtUSD, budgetBreakdown, recommendCostumes, recommendMenu, recommendDecor,
-  buildPlaylist, buildTimeline, hauntScore, advisorTips,
+  buildPlaylist, buildTimeline, hauntScore, scareMeter, advisorTips,
   SAMPLE_PARTY, SAMPLE_GUESTS, SAMPLE_MENU, SAMPLE_DECOR,
 } from './lib/engine.js'
 
@@ -84,6 +84,7 @@ export default function App() {
 
   const budget = useMemo(() => budgetBreakdown(party, guests, menu, decor), [party, guests, menu, decor])
   const score = useMemo(() => hauntScore(party, guests, menu, decor, playlist.length), [party, guests, menu, decor, playlist])
+  const scare = useMemo(() => scareMeter(party, decor, playlist), [party, decor, playlist])
   const tips = useMemo(() => advisorTips(party, guests, budget), [party, guests, budget])
   const costumeRecs = useMemo(() => recommendCostumes(party, guests), [party, guests])
   const menuRecs = useMemo(() => recommendMenu(party, guests), [party, guests])
@@ -132,7 +133,7 @@ export default function App() {
             GhostHost
           </h1>
           <p className="mx-auto mt-2 max-w-xl text-bone-100/70">
-            The AI Halloween party planner. Guests, budget, a spooky menu, costumes,
+            The smart rule-engine Halloween party planner. Guests, budget, a spooky menu, costumes,
             decor and a playlist — planned by the ghosts, hosted by you.
           </p>
           <p className="mt-3 inline-flex items-center gap-2 rounded-full border border-ghost-400/40 bg-haunt-800 px-4 py-1 text-xs text-ghost-300">
@@ -239,6 +240,13 @@ export default function App() {
                     <div className={`h-full rounded-full ${budget.over ? 'bg-blood-500' : 'bg-gradient-to-r from-slime-400 to-pumpkin-500'}`} style={{ width: `${Math.min(100, budget.pct)}%` }} />
                   </div>
                   <p className="mt-2 text-xs text-bone-100/60">Food {fmtUSD(budget.food)} · Decor {fmtUSD(budget.decor)} · Activities & prizes {fmtUSD(budget.activities)} · {fmtUSD(Math.max(0, budget.remaining))} left</p>
+                </Card>
+                <Card className="sm:col-span-2">
+                  <p className="text-sm font-semibold">😱 Scare-Meter — {scare.value}/100 · {scare.label}</p>
+                  <div className="mt-2 h-3 overflow-hidden rounded-full bg-haunt-950">
+                    <div className="h-full rounded-full bg-gradient-to-r from-slime-400 via-pumpkin-500 to-blood-500" style={{ width: `${scare.value}%` }} />
+                  </div>
+                  <p className="mt-2 text-xs text-bone-100/60">Live from your party — {scare.breakdown}. Raise the spook level, add scarier decor or darker tracks to push it up.</p>
                 </Card>
               </div>
 

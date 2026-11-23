@@ -19,7 +19,7 @@ src/
 
 ## Key design decisions
 
-### 1. Rule-based "AI" instead of an LLM API
+### 1. Smart rule engine instead of an LLM API
 The contest brief says "saran cerdas berbasis data lokal + template pintar
 (TANPA API key eksternal)". An LLM call would need a key, cost money, and
 fail offline. Instead every recommendation is a transparent weighted score:

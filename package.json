@@ -3,7 +3,7 @@
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },
-  "description": "GhostHost \u2014 AI Halloween party planner. Built with Kiro for Kiroween 2026 (Costume Contest).",
+  "description": "GhostHost \u2014 Smart rule-engine Halloween party planner. Built with Kiro for Kiroween 2026 (Costume Contest).",
   "devDependencies": {
     "@tailwindcss/vite": "^4.3.5",
     "@types/react": "^19.3.0",
@@ -19,7 +19,10 @@
     "build": "vite build",
     "dev": "vite",
     "lint": "oxlint",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "test": "node scripts/smoke-test.mjs",
+    "test:generate": "node scripts/generate-engine-tests.mjs",
+    "scan-secrets": "bash scripts/secret-scan.sh"
   },
   "type": "module",
   "version": "1.0.0"

@@ -8,9 +8,9 @@
 
 GhostHost is a single-page web app that plans a Halloween party end to end:
 party setup, guest list, budget, spooky menu, costume ideas, decoration
-checklist, playlist and a night-of timeline. All "AI" suggestions are
-computed locally from a curated knowledge base — no external API, no API
-key, no account, no server. The haunted-house UI is the product: it must
+checklist, playlist and a night-of timeline. All suggestions come from a
+smart rule engine computed locally from a curated knowledge base — no
+external API, no API key, no account, no server, no language model. The haunted-house UI is the product: it must
 feel like a mansion, not a form.
 
 ## Glossary
