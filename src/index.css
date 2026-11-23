@@ -1,0 +1,89 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Creepster", "Inter", system-ui, sans-serif;
+  --font-sans: "Inter", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+  --color-haunt-950: #0a0612;
+  --color-haunt-900: #120a20;
+  --color-haunt-800: #1c1030;
+  --color-haunt-700: #2a1a45;
+  --color-pumpkin-400: #ff9f43;
+  --color-pumpkin-500: #ff7b1c;
+  --color-pumpkin-600: #e85d04;
+  --color-ghost-300: #c4b5fd;
+  --color-ghost-400: #a78bfa;
+  --color-blood-500: #dc2626;
+  --color-slime-400: #84cc16;
+  --color-bone-100: #f5f0e6;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #0a0612;
+  color: #f5f0e6;
+  font-family: var(--font-sans);
+}
+
+::selection {
+  background: #ff7b1c;
+  color: #0a0612;
+}
+
+/* ---- haunted atmosphere ---- */
+@keyframes floaty {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-14px) rotate(2deg); }
+}
+@keyframes drift {
+  0% { transform: translateX(-10%) translateY(0); opacity: 0; }
+  10% { opacity: 0.55; }
+  90% { opacity: 0.45; }
+  100% { transform: translateX(110vw) translateY(-18px); opacity: 0; }
+}
+@keyframes flicker {
+  0%, 100% { opacity: 1; }
+  41% { opacity: 1; }
+  42% { opacity: 0.55; }
+  43% { opacity: 1; }
+  78% { opacity: 1; }
+  79% { opacity: 0.7; }
+  80% { opacity: 1; }
+}
+@keyframes glowPulse {
+  0%, 100% { box-shadow: 0 0 24px rgba(255, 123, 28, 0.35), 0 0 64px rgba(167, 139, 250, 0.12); }
+  50% { box-shadow: 0 0 40px rgba(255, 123, 28, 0.6), 0 0 96px rgba(167, 139, 250, 0.25); }
+}
+@keyframes riseIn {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-6px); }
+}
+
+.anim-floaty { animation: floaty 5s ease-in-out infinite; }
+.anim-flicker { animation: flicker 4s linear infinite; }
+.anim-glow { animation: glowPulse 3.2s ease-in-out infinite; }
+.anim-rise { animation: riseIn 0.45s ease-out both; }
+.anim-bob { animation: bob 2.6s ease-in-out infinite; }
+.fog-layer {
+  position: fixed;
+  pointer-events: none;
+  z-index: 1;
+  height: 120px;
+  border-radius: 9999px;
+  filter: blur(28px);
+  background: radial-gradient(ellipse at center, rgba(167, 139, 250, 0.16), transparent 70%);
+  animation: drift linear infinite;
+}
+
+/* thin custom scrollbar for the haunted theme */
+*::-webkit-scrollbar { width: 10px; height: 10px; }
+*::-webkit-scrollbar-track { background: #120a20; }
+*::-webkit-scrollbar-thumb { background: #2a1a45; border-radius: 8px; }
+*::-webkit-scrollbar-thumb:hover { background: #ff7b1c; }
