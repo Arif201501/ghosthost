@@ -1,0 +1,29 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+*.local
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# ── Kiroween rule ──────────────────────────────────────────────────────────
+# The /.kiro directory MUST be committed (Devpost requires it at the repo
+# root to prove Kiro usage). NEVER add .kiro/ to this file.
+# .kiro/ is intentionally NOT ignored.
